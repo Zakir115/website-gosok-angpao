@@ -1,0 +1,154 @@
+/* css/gaya.css */
+
+/* --- Reset Dasar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f8f1f1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Wadah Utama --- */
+.wadah-utama {
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.judul { color: #d32f2f; margin-bottom: 5px; font-size: 24px; }
+.sub-judul { color: #555; margin-bottom: 20px; font-size: 14px; }
+
+/* --- Grid Angpao --- */
+.grid-angpao {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+    pointer-events: none; 
+    opacity: 0.5;
+    transition: all 0.3s;
+}
+
+.grid-angpao.aktif { pointer-events: auto; opacity: 1; }
+
+.kartu-angpao {
+    background-color: #e53935;
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #b71c1c;
+    transition: transform 0.2s;
+}
+
+.kartu-angpao:hover { transform: scale(1.05); }
+
+.label-angpao {
+    color: #ffeb3b;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid #ffeb3b;
+    padding: 5px 10px;
+    border-radius: 50%;
+}
+
+/* --- Area Input Kode --- */
+.area-input {
+    margin-top: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.input-kode {
+    width: 70%; padding: 10px; border: 1px solid #ccc;
+    border-radius: 5px; margin-bottom: 10px;
+    text-align: center; text-transform: uppercase;
+}
+
+.tombol-submit {
+    background-color: #d32f2f; color: white; border: none;
+    padding: 10px 20px; border-radius: 5px; cursor: pointer;
+    font-weight: bold; width: 100%;
+}
+
+/* --- Modal / Popup --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none; justify-content: center; align-items: center;
+    z-index: 999;
+}
+
+.modal-konten {
+    background: white; width: 90%; max-width: 350px;
+    padding: 20px; border-radius: 10px; text-align: center;
+    position: relative; animation: zoomIn 0.3s ease-out;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* --- AREA GOSOK (SCRATCH CARD) --- */
+.wadah-gosok {
+    position: relative; /* Penting agar elemen di dalam bisa ditumpuk */
+    width: 250px;
+    height: 150px;
+    margin: 20px auto; /* Tengah */
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden; /* Agar tidak ada yang keluar garis */
+}
+
+/* Lapisan Bawah (Hadiah) */
+.lapisan-hadiah {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #ffeb3b; /* Warna latar hadiah (Emas) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1; /* Di lapisan paling bawah */
+}
+
+.teks-hadiah {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+/* Lapisan Atas (Kanvas) */
+canvas {
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 2; /* Di atas lapisan hadiah */
+    cursor: pointer; /* Ubah kursor jadi telunjuk */
+}
+
+/* Tombol Aksi di Modal */
+.tombol-klaim {
+    display: none; /* Sembunyi dulu sebelum digosok */
+    background: #25D366; /* Warna WA */
+    color: white; border: none; padding: 10px 20px;
+    border-radius: 5px; cursor: pointer; font-weight: bold;
+    margin-top: 10px; width: 100%;
+}
